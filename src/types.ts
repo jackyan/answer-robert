@@ -11,6 +11,7 @@ export interface Session {
     id: string;
     token: string;
     status: 'active' | 'completed' | 'expired';
+    mode: 'bot' | 'human_queue' | 'human_chat'; // Added for takeover
     startTime: number;
     userProfile: UserProfile;
 }
@@ -48,6 +49,7 @@ export interface Message {
 export interface ChatState {
     messages: Message[];
     currentQuestionId: string | null;
+    mode: 'bot' | 'human_queue' | 'human_chat'; // Added for takeover
     answers: Record<string, any>;
     progress: number;
     isTyping: boolean;

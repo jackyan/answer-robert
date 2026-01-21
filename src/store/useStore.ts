@@ -19,12 +19,14 @@ interface ChatStore extends ChatState {
     setAnswer: (questionId: string, value: any) => void;
     setProgress: (progress: number) => void;
     setTyping: (isTyping: boolean) => void;
+    setMode: (mode: ChatState['mode']) => void; // Added action
     resetChat: () => void;
 }
 
 const initialState: ChatState = {
     messages: [],
     currentQuestionId: null,
+    mode: 'bot', // Initial mode
     answers: {},
     progress: 0,
     isTyping: false,
@@ -37,5 +39,6 @@ export const useChatStore = create<ChatStore>((set) => ({
     setAnswer: (qId, val) => set((state) => ({ answers: { ...state.answers, [qId]: val } })),
     setProgress: (progress) => set({ progress }),
     setTyping: (isTyping) => set({ isTyping }),
+    setMode: (mode) => set({ mode }), // Implementation
     resetChat: () => set(initialState),
 }));

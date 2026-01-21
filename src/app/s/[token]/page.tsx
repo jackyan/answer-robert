@@ -41,7 +41,9 @@ export default function LandingPage({ params }: { params: Promise<{ token: strin
     if (loading) {
         return (
             <div className="flex h-screen items-center justify-center bg-gray-50">
-                <Spin size="large" tip="Verifying your access..." />
+                <Spin size="large" tip="Verifying your access...">
+                    <div className="p-12" />
+                </Spin>
             </div>
         );
     }

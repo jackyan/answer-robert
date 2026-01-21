@@ -14,9 +14,11 @@ export default function ChatPage({ params }: { params: Promise<{ token: string }
     const { token } = use(params);
     const router = useRouter();
     const { session, setSession } = useSessionStore();
-    const { messages, addMessage, currentQuestionId, setCurrentQuestionId, setAnswer, progress, setProgress, isTyping, setTyping } = useChatStore();
+    const { messages, addMessage, currentQuestionId, setCurrentQuestionId, setAnswer, progress, setProgress, isTyping, setTyping, mode } = useChatStore();
     const [inputText, setInputText] = useState('');
     const messagesEndRef = useRef<HTMLDivElement>(null);
+
+
     const initializedRef = useRef(false);
 
     useEffect(() => {
@@ -114,17 +116,28 @@ export default function ChatPage({ params }: { params: Promise<{ token: string }
                 <div className="flex-1 mx-4">
                     <Progress percent={progress} showInfo={false} size="small" strokeColor="#4f46e5" />
                 </div>
-                <div className="text-sm font-medium text-gray-500">Assistant</div>
             </header>
 
             {/* Messages */}
             <main className="flex-1 overflow-y-auto p-4 bg-gray-50 space-y-6">
                 {messages.map((msg) => (
-                    <div key={msg.id} className={clsx("flex gap-3", msg.role === 'user' ? "justify-end" : "justify-start")}>
-                        {msg.role === 'bot' && <Avatar icon={<Bot size={18} />} className="bg-indigo-600 mt-1" />}
+                    <div key={msg.id} className={clsx("flex gap-3", msg.role === 'user' ? "justify-end" : msg.role === 'system' ? "justify-center" : "justify-start")}>
+                        {msg.role === 'bot' && (
+                            <Avatar
+                                icon={mode === 'human_chat' ? 'S' : <Bot size={18} />}
+                                className={clsx(mode === 'human_chat' ? "bg-green-600" : "bg-indigo-600", "mt-1")}
+                            />
+                        )}
 
-                        <div className={clsx("max-w-[85%]", msg.type === 'card' ? "w-full max-w-md" : "")}>
-                            {msg.type === 'text' && (
+                        <div className={clsx(
+                            msg.role === 'system' ? "w-full text-center" : "max-w-[85%]",
+                            msg.type === 'card' ? "w-full max-w-md" : ""
+                        )}>
+                            {msg.role === 'system' ? (
+                                <div className="text-[11px] text-gray-400 uppercase tracking-widest font-bold bg-gray-100 py-1 px-3 rounded-full inline-block">
+                                    {msg.content}
+                                </div>
+                            ) : msg.type === 'text' && (
                                 <div className={clsx(
                                     "p-3 rounded-2xl text-sm leading-relaxed shadow-sm",
                                     msg.role === 'user' ? "bg-indigo-600 text-white rounded-tr-none" : "bg-white text-gray-800 border rounded-tl-none"
