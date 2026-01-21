@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Q&A Customer Screening System (Demo)
 
-## Getting Started
+This is a **Next.js 14+ (App Router)** prototype for an intelligent customer screening system. It simulates a token-based entry, conversational qualifications (preset + free text), and data collection.
 
-First, run the development server:
+## 🚀 Quick Start
 
+### 1. Installation
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# App will run on http://localhost:3000 (or 3001 if busy)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Live Demo Links (Local)
+- **VIP Flow**: [http://localhost:3001/s/vip-token-123](http://localhost:3001/s/vip-token-123)
+- **Standard Flow**: [http://localhost:3001/s/std-token-456](http://localhost:3001/s/std-token-456)
+- **Error Mock**: [http://localhost:3001/s/expired-token](http://localhost:3001/s/expired-token)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+*(Note: If port 3000 is free, use 3000. Check console output.)*
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠 Tech Stack
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS + Ant Design
+- **State**: Zustand (Client Session/Chat Store)
+- **Mock Data**: `src/services/mock-data.ts`
 
-## Learn More
+## 📋 Assumptions
+1.  **Backend**: We assume a BFF (Backend-for-Frontend) exists to validate tokens. This is mocked in `MockApi`.
+2.  **LLM Integration**: The "Search Fallback" and "KB Hit" are simulated with simple keyword matching loops. Real implementation would call OpenAI/Vector DB.
+3.  **Authentication**: The `token` URL param acts as a 1-time magic link. No separate login required.
+4.  **I18n**: The codebase is English-first but structured to allow `next-intl` integration easily.
 
-To learn more about Next.js, take a look at the following resources:
+## 📁 Project Structure
+```
+src/
+├── app/s/[token]/      # Dynamic Token Routes
+│   ├── chat/           # Chat Interface
+│   ├── form/           # Data Collection
+│   └── done/           # Completion
+├── components/
+│   ├── business/       # Domain components (QuestionCard)
+│   └── ui/             # Atomic UI
+├── services/           # Mock API & Types
+└── store/              # Zustand Store
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚢 Deployment
+- **Vercel**: Simply push to GitHub and import to Vercel. Zero config required.
+- **Docker**:
+  ```dockerfile
+  FROM node:18-alpine
+  WORKDIR /app
+  COPY . .
+  RUN npm install && npm run build
+  CMD ["npm", "start"]
+  ```
