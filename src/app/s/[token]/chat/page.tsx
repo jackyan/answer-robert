@@ -17,6 +17,7 @@ export default function ChatPage({ params }: { params: Promise<{ token: string }
     const { messages, addMessage, currentQuestionId, setCurrentQuestionId, setAnswer, progress, setProgress, isTyping, setTyping } = useChatStore();
     const [inputText, setInputText] = useState('');
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    const initializedRef = useRef(false);
 
     useEffect(() => {
         // Redirect if no session (refresh handling not implemented for MVP, assume flow starts at landing)
@@ -25,8 +26,10 @@ export default function ChatPage({ params }: { params: Promise<{ token: string }
             return;
         }
 
-        // Init first question if empty
-        if (messages.length === 0) {
+        // Init first question if empty AND not already initialized
+        if (messages.length === 0 && !initializedRef.current) {
+            initializedRef.current = true; // Lock immediately
+
             setTyping(true);
             setTimeout(() => {
                 addMessage({ id: 'welcome', role: 'bot', content: 'Hello! I am here to help you find the best solution.', type: 'text' });
